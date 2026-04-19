@@ -1,0 +1,18 @@
+{
+  "name": "@deos/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'ingest dev lands in DEA-4' && exit 0",
+    "build": "echo 'ingest build lands in DEA-4' && exit 0",
+    "test": "echo 'ingest tests land in DEA-4' && exit 0",
+    "lint": "tsc --noEmit -p tsconfig.json || true"
+  },
+  "dependencies": {
+    "@deos/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4"
+  }
+}

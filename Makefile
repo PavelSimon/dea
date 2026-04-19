@@ -1,0 +1,46 @@
+.PHONY: help dev db-up db-down db-logs migrate seed sim test smoke clean
+
+NOT_IMPLEMENTED = @echo "⚠️  not implemented yet — see DEA-2 subtasks (/DEA/issues/DEA-2)"
+
+help: ## Show this help
+	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+dev: db-up ## Boot Timescale + (soon) ingest + dashboard
+	$(NOT_IMPLEMENTED)
+	@echo "   ingest/dashboard services land in DEA-4 / DEA-6"
+	@echo "   for now: 'make db-up' is live, then run services manually"
+
+db-up: ## Start TimescaleDB via docker compose
+	docker compose up -d db
+	@echo "db is booting — use 'make db-logs' to watch, 'make migrate' to apply schema"
+
+db-down: ## Stop TimescaleDB
+	docker compose down
+
+db-logs: ## Tail TimescaleDB logs
+	docker compose logs -f db
+
+migrate: ## Apply db/migrations/*.sql against the running db
+	@for f in db/migrations/*.sql; do \
+		echo "→ applying $$f"; \
+		docker compose exec -T db psql -U deos -d deos -v ON_ERROR_STOP=1 -f - < "$$f" || exit 1; \
+	done
+	@echo "✅ migrations applied"
+
+seed: ## Insert a device row for the simulator (idempotent)
+	$(NOT_IMPLEMENTED)
+	@echo "   lands in DEA-5 (simulator upserts its own device on boot)"
+
+sim: ## Run the device simulator
+	$(NOT_IMPLEMENTED)
+	@echo "   lands in DEA-5"
+
+test: ## Run all package test suites
+	pnpm -r test
+
+smoke: ## End-to-end smoke test (boots stack, asserts a reading lands)
+	$(NOT_IMPLEMENTED)
+	@echo "   lands in DEA-7"
+
+clean: ## Remove build artefacts and node_modules
+	rm -rf node_modules packages/*/node_modules packages/*/dist

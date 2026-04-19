@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.turbo/
+.next/
+.vite/
+coverage/
+.env
+.env.local
+.DS_Store
+*.log
+pnpm-lock.yaml.local
+docker-data/
