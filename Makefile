@@ -1,7 +1,5 @@
 .PHONY: help dev dev-down dev-logs db-up db-down db-logs migrate seed sim test smoke clean
 
-NOT_IMPLEMENTED = @echo "⚠️  not implemented yet — see DEA-2 subtasks (/DEA/issues/DEA-2)"
-
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
@@ -43,8 +41,7 @@ test: ## Run all package test suites
 	pnpm -r test
 
 smoke: ## End-to-end smoke test (boots stack, asserts a reading lands)
-	$(NOT_IMPLEMENTED)
-	@echo "   lands in DEA-7"
+	./scripts/smoke.sh
 
 clean: ## Remove build artefacts and node_modules
 	rm -rf node_modules packages/*/node_modules packages/*/dist
