@@ -16,18 +16,22 @@ services:
       timeout: 3s
       retries: 20
 
+  ingest:
+    build:
+      context: .
+      dockerfile: packages/ingest/Dockerfile
+    container_name: deos-ingest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://deos:deos@db:5432/deos
+      PORT: "4000"
+      HOST: "0.0.0.0"
+    ports:
+      - "4000:4000"
+
   # --- services below are enabled as each subtask of DEA-2 lands ---
-  #
-  # ingest: (lands in DEA-4)
-  #   build: ./packages/ingest
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   environment:
-  #     DATABASE_URL: postgres://deos:deos@db:5432/deos
-  #     PORT: "4000"
-  #   ports:
-  #     - "4000:4000"
   #
   # dashboard: (lands in DEA-6)
   #   build: ./packages/dashboard

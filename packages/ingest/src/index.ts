@@ -1,3 +1,5 @@
-// Placeholder — real Fastify app lands in DEA-4.
-// See /DEA/issues/DEA-4 for the implementation scope.
-export const INGEST_PLACEHOLDER = true;
+export { buildApp } from "./app.js";
+export { InMemoryStore } from "./store.js";
+export type { Store, ReadingRow } from "./store.js";
+export { PgStore } from "./pg-store.js";
+export { runMigrations } from "./migrate.js";
