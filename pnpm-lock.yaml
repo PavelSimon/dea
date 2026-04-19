@@ -68,9 +68,21 @@ importers:
         specifier: workspace:*
         version: link:../shared
     devDependencies:
+      '@types/node':
+        specifier: ^20.12.0
+        version: 20.19.39
+      fastify:
+        specifier: ^4.28.1
+        version: 4.29.1
+      tsx:
+        specifier: ^4.19.1
+        version: 4.21.0
       typescript:
         specifier: 5.5.4
         version: 5.5.4
+      vitest:
+        specifier: ^1.6.0
+        version: 1.6.1(@types/node@20.19.39)
 
 packages:
 

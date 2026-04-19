@@ -13,7 +13,7 @@ describe("ingest service", () => {
 
   beforeEach(async () => {
     store = new InMemoryStore();
-    store.upsertDevice(DEVICE_ID, "sim-inverter-1");
+    await store.upsertDevice(DEVICE_ID, "sim-inverter-1");
     app = await buildApp({ store });
     await app.ready();
   });
@@ -124,6 +124,46 @@ describe("ingest service", () => {
       expect(res.body.devices).toHaveLength(1);
       expect(res.body.devices[0].id).toBe(DEVICE_ID);
       expect(res.body.devices[0].name).toBe("sim-inverter-1");
+    });
+  });
+
+  describe("POST /api/v0/devices", () => {
+    it("creates a new device on first call (200)", async () => {
+      const res = await request(app.server)
+        .post("/api/v0/devices")
+        .send({ id: OTHER_DEVICE_ID, name: "Rooftop simulator #2" });
+      expect(res.status).toBe(200);
+      expect(res.body.device.id).toBe(OTHER_DEVICE_ID);
+      expect(res.body.device.name).toBe("Rooftop simulator #2");
+      expect(await store.hasDevice(OTHER_DEVICE_ID)).toBe(true);
+    });
+
+    it("is idempotent — repeated calls preserve createdAt", async () => {
+      const first = await request(app.server)
+        .post("/api/v0/devices")
+        .send({ id: OTHER_DEVICE_ID, name: "Rooftop simulator #2" });
+      const second = await request(app.server)
+        .post("/api/v0/devices")
+        .send({ id: OTHER_DEVICE_ID, name: "Rooftop simulator #2" });
+      expect(first.status).toBe(200);
+      expect(second.status).toBe(200);
+      expect(second.body.device.createdAt).toBe(first.body.device.createdAt);
+    });
+
+    it("rejects bad uuid with 400 bad_device_id", async () => {
+      const res = await request(app.server)
+        .post("/api/v0/devices")
+        .send({ id: "not-a-uuid", name: "x" });
+      expect(res.status).toBe(400);
+      expect(res.body).toEqual({ error: "bad_device_id" });
+    });
+
+    it("rejects empty name with 400 bad_name", async () => {
+      const res = await request(app.server)
+        .post("/api/v0/devices")
+        .send({ id: OTHER_DEVICE_ID, name: "" });
+      expect(res.status).toBe(400);
+      expect(res.body).toEqual({ error: "bad_name" });
     });
   });
 

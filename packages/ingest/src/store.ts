@@ -15,6 +15,7 @@ export interface ReadingRow {
 
 export interface Store {
   hasDevice(id: string): Promise<boolean>;
+  upsertDevice(id: string, name: string): Promise<Device>;
   insertReadings(rows: ReadingRow[]): Promise<number>;
   listDevices(): Promise<Device[]>;
   latestPerMetric(deviceId: string): Promise<LatestReadings>;
@@ -35,13 +36,23 @@ export class InMemoryStore implements Store {
   private readonly devices = new Map<string, InMemoryDevice>();
   private readonly readings: ReadingRow[] = [];
 
-  upsertDevice(id: string, name: string, createdAt = new Date()): void {
+  async upsertDevice(
+    id: string,
+    name: string,
+    createdAt = new Date(),
+  ): Promise<Device> {
     const existing = this.devices.get(id);
-    this.devices.set(id, {
+    const record: InMemoryDevice = {
       id,
       name,
       createdAt: existing?.createdAt ?? createdAt,
-    });
+    };
+    this.devices.set(id, record);
+    return {
+      id: record.id,
+      name: record.name,
+      createdAt: record.createdAt.toISOString(),
+    };
   }
 
   async hasDevice(id: string): Promise<boolean> {

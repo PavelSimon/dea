@@ -94,6 +94,22 @@ export async function buildApp(
     return { devices };
   });
 
+  app.post("/api/v0/devices", async (request, reply) => {
+    const body = request.body as unknown;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return reply.code(400).send({ error: "bad_value" });
+    }
+    const { id, name } = body as { id?: unknown; name?: unknown };
+    if (typeof id !== "string" || !UUID_RE.test(id)) {
+      return reply.code(400).send({ error: "bad_device_id" });
+    }
+    if (typeof name !== "string" || name.length === 0 || name.length > 200) {
+      return reply.code(400).send({ error: "bad_name" });
+    }
+    const device = await store.upsertDevice(id, name);
+    return reply.code(200).send({ device });
+  });
+
   app.get<{ Params: { id: string } }>(
     "/api/v0/devices/:id/latest",
     async (request, reply) => {

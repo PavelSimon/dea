@@ -28,12 +28,10 @@ migrate: ## Apply db/migrations/*.sql against the running db
 	@echo "✅ migrations applied"
 
 seed: ## Insert a device row for the simulator (idempotent)
-	$(NOT_IMPLEMENTED)
-	@echo "   lands in DEA-5 (simulator upserts its own device on boot)"
+	@echo "ℹ️  the simulator upserts its own device on boot — run 'make sim'"
 
-sim: ## Run the device simulator
-	$(NOT_IMPLEMENTED)
-	@echo "   lands in DEA-5"
+sim: ## Run the device simulator (expects ingest reachable at INGEST_URL, default http://localhost:4000)
+	pnpm --filter @deos/simulator start
 
 test: ## Run all package test suites
 	pnpm -r test

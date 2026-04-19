@@ -19,6 +19,29 @@ export class PgStore implements Store {
     return rows[0]?.exists === true;
   }
 
+  async upsertDevice(id: string, name: string): Promise<Device> {
+    const { rows } = await this.pool.query<{
+      id: string;
+      name: string;
+      created_at: Date;
+    }>(
+      `INSERT INTO devices (id, name)
+         VALUES ($1, $2)
+       ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name
+       RETURNING id, name, created_at`,
+      [id, name],
+    );
+    const row = rows[0];
+    if (!row) {
+      throw new Error(`upsertDevice returned no row for id=${id}`);
+    }
+    return {
+      id: row.id,
+      name: row.name,
+      createdAt: row.created_at.toISOString(),
+    };
+  }
+
   async insertReadings(rows: ReadingRow[]): Promise<number> {
     if (rows.length === 0) return 0;
     const values: unknown[] = [];

@@ -3,16 +3,22 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "main": "./src/index.ts",
   "scripts": {
-    "dev": "echo 'simulator dev lands in DEA-5' && exit 0",
-    "build": "echo 'simulator build lands in DEA-5' && exit 0",
-    "test": "echo 'simulator tests land in DEA-5' && exit 0",
-    "lint": "tsc --noEmit -p tsconfig.json || true"
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@deos/shared": "workspace:*"
   },
   "devDependencies": {
-    "typescript": "5.5.4"
+    "@types/node": "^20.12.0",
+    "fastify": "^4.28.1",
+    "tsx": "^4.19.1",
+    "typescript": "5.5.4",
+    "vitest": "^1.6.0"
   }
 }
