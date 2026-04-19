@@ -1,4 +1,5 @@
 import Fastify, { type FastifyInstance } from "fastify";
+import cors from "@fastify/cors";
 import { isMetricName, METRIC_NAMES } from "@deos/shared";
 import type { MetricName } from "@deos/shared";
 import type { ReadingRow, Store } from "./store.js";
@@ -19,6 +20,8 @@ export async function buildApp(
 ): Promise<FastifyInstance> {
   const app = Fastify({ logger: opts.logger ?? false });
   const { store } = opts;
+
+  await app.register(cors, { origin: true });
 
   app.get("/healthz", async () => ({ ok: true }));
 

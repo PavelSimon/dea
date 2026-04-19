@@ -1,14 +1,20 @@
-.PHONY: help dev db-up db-down db-logs migrate seed sim test smoke clean
+.PHONY: help dev dev-down dev-logs db-up db-down db-logs migrate seed sim test smoke clean
 
 NOT_IMPLEMENTED = @echo "⚠️  not implemented yet — see DEA-2 subtasks (/DEA/issues/DEA-2)"
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-dev: db-up ## Boot Timescale + (soon) ingest + dashboard
-	$(NOT_IMPLEMENTED)
-	@echo "   ingest/dashboard services land in DEA-4 / DEA-6"
-	@echo "   for now: 'make db-up' is live, then run services manually"
+dev: ## Boot full stack: Timescale + ingest + simulator + dashboard
+	docker compose up -d --build db ingest simulator dashboard
+	@echo "✅ stack is booting. Dashboard: http://localhost:5173  Ingest: http://localhost:4000"
+	@echo "   tail logs: 'make dev-logs'"
+
+dev-down: ## Stop the full stack
+	docker compose down
+
+dev-logs: ## Tail all service logs
+	docker compose logs -f db ingest simulator dashboard
 
 db-up: ## Start TimescaleDB via docker compose
 	docker compose up -d db

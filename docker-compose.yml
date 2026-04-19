@@ -45,15 +45,19 @@ services:
       SIMULATOR_INTERVAL_MS: "1000"
     restart: unless-stopped
 
-  # --- services below are enabled as each subtask of DEA-2 lands ---
-  #
-  # dashboard: (lands in DEA-6)
-  #   build: ./packages/dashboard
-  #   depends_on: [ingest]
-  #   environment:
-  #     VITE_INGEST_URL: http://localhost:4000
-  #   ports:
-  #     - "5173:5173"
+  dashboard:
+    build:
+      context: .
+      dockerfile: packages/dashboard/Dockerfile
+    container_name: deos-dashboard
+    depends_on:
+      - ingest
+    environment:
+      # Server-side proxy target for /api — lets the browser hit http://localhost:5173/api/*
+      # which Vite forwards to the ingest container.
+      INGEST_PROXY_TARGET: http://ingest:4000
+    ports:
+      - "5173:5173"
 
 volumes:
   deos-db-data:
