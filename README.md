@@ -45,6 +45,23 @@ Tear down:
 make dev-down
 ```
 
+### LAN access (DEA-37)
+
+The Vite dev server binds to `0.0.0.0:5173` (configured in
+`packages/dashboard/vite.config.ts` and the `dev` script), so any device on the
+same LAN — e.g. a phone on the same WiFi — can reach it at
+`http://<host-lan-ip>:5173`. Find the host IP with `ip -4 addr` (look for the
+address on the interface used for your LAN/WiFi).
+
+If you run a host firewall, open the port once:
+
+```bash
+sudo ufw allow 5173/tcp comment "DEA dashboard LAN"
+```
+
+Scope: **LAN only.** Do not forward port 5173 through the router; this build has
+no authentication.
+
 ## Environment variables
 
 Copy `.env.example` to `.env` for local (non-docker) runs. Inside docker compose
