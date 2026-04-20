@@ -1,8 +1,6 @@
 # deos — renewable-energy telemetry (v0 vertical slice)
 
-[![ci](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-
-<!-- Replace OWNER/REPO above with the real GitHub path once the repo is pushed (see DEA-12). -->
+[![ci](https://github.com/PavelSimon/dea/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PavelSimon/dea/actions/workflows/ci.yml)
 
 A minimal end-to-end telemetry stack for renewable-energy devices: a TimescaleDB
 hypertable, a Fastify ingest API, a 1 Hz synthetic solar simulator, and a React
