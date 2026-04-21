@@ -126,6 +126,17 @@ The v0 slice deliberately excludes the following — see
 - Multi-tenant auth on the dashboard
 - CI wiring (tracked as a follow-up)
 
+## Done-sign-off checklist
+
+Any DEA issue flipped to `done` must have a **proof-of-done block** in its
+closing comment: (1) `pwd` of the workspace checked, (2) `git remote -v` +
+`git rev-parse HEAD`, (3) delivering commit hash(es), (4) one listing command
+showing the artifact on disk, (5) at least one external observation
+(test/curl/`ss`) with its exit status. Reviewers must name the same workspace
+and re-run at least one observation before signing off, or request changes
+instead. Adopted under [DEA-39](/DEA/issues/DEA-39); full rules and an example
+live in [`AGENTS.md`](./AGENTS.md#done-sign-off-checklist).
+
 ## Troubleshooting
 
 **`timescaledb` extension missing**: the `timescale/timescaledb:latest-pg16`
